@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Beat — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5254c147f9e08966===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF2E93',
+        'on-primary': '#120610',
+        'primary-container': '#5C002E',
+        'on-primary-container': '#FFD9E8',
+        'secondary': '#00E5FF',
+        'on-secondary': '#04181D',
+        'secondary-container': '#004954',
+        'on-secondary-container': '#C7F9FF',
+        'tertiary': '#8B2CF5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#3B0D73',
+        'on-tertiary-container': '#EEDBFF',
+        'gold': '#FFD166',
+        'on-gold': '#1C1300',
+        'gold-container': '#4D3700',
+        'on-gold-container': '#FFEBA8',
+        'background': '#0B0917',
+        'on-background': '#F4F0FF',
+        'surface': '#110E1F',
+        'surface-container-lowest': '#090714',
+        'surface-container-low': '#18142B',
+        'surface-container': '#211C3B',
+        'surface-container-high': '#2C264E',
+        'surface-container-highest': '#383163',
+        'on-surface': '#F4F0FF',
+        'on-surface-variant': '#C2B9E0',
+        'outline': '#584E82',
+        'outline-variant': '#322B52',
+        'success': '#22C55E',
+        'on-success': '#051B0D',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1000',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-snap': '80ms',
+        'beat-pop': '180ms',
+        'panel-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-snap': '0ms',
+        'beat-pop': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'beat-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+
+    <!-- Top Navigation Header -->
+    <header class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-display text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Settings</h1>
+
+      <div class="w-11 h-11"></div>
+    </header>
+
+    <!-- Settings Groups -->
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <!-- Audio & Timing -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Audio &amp; Timing</h2>
+
+        <!-- Music Volume -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Music Volume</span>
+            <span id="music-val" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">85%</span>
+          </div>
+          <input id="music-slider" type="range" min="0" max="100" value="85" step="1" class="w-full h-2 rounded-full bg-surface-container-highest accent-secondary cursor-pointer">
+        </label>
+
+        <!-- Sound Effects Volume -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sound Effects</span>
+            <span id="sfx-val" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">90%</span>
+          </div>
+          <input id="sfx-slider" type="range" min="0" max="100" value="90" step="1" class="w-full h-2 rounded-full bg-surface-container-highest accent-primary cursor-pointer">
+        </label>
+
+        <!-- Input Calibration -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Input Calibration</span>
+            <span id="cal-val" class="font-mono text-mono-sm text-gold tabular-nums" data-design-text-token="mono-sm">+12 ms</span>
+          </div>
+          <input id="cal-slider" type="range" min="-50" max="50" value="12" step="2" class="w-full h-2 rounded-full bg-surface-container-highest accent-gold cursor-pointer">
+        </label>
+      </article>
+
+      <!-- Graphics Quality -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Graphics Quality</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" class="gfx-btn min-h-[44px] rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Low</button>
+          <button type="button" class="gfx-btn min-h-[44px] rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Medium</button>
+          <button type="button" class="gfx-btn min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Ultra 3D</button>
+        </div>
+      </article>
+
+      <!-- Language Settings -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-secondary" aria-hidden="true">language</span>
+          <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Language</span>
+        </div>
+        <select aria-label="Select language" class="rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm focus:border-secondary focus:ring-0">
+          <option value="en" selected>English</option>
+          <option value="es">Español</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+      </article>
+    </main>
+
+    <!-- Save & Return -->
+    <footer class="pb-gutter-md">
+      <a href="../home/Home.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[52px] w-full px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-lg shadow-primary/30 transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+        <span data-design-text-token="label-lg">Save Settings</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('music-slider').addEventListener('input', function (e) {
+      document.getElementById('music-val').textContent = e.target.value + '%';
+    });
+    document.getElementById('sfx-slider').addEventListener('input', function (e) {
+      document.getElementById('sfx-val').textContent = e.target.value + '%';
+    });
+    document.getElementById('cal-slider').addEventListener('input', function (e) {
+      const v = parseInt(e.target.value, 10);
+      document.getElementById('cal-val').textContent = (v >= 0 ? '+' : '') + v + ' ms';
+    });
+    document.querySelectorAll('.gfx-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.gfx-btn').forEach(function (b) {
+          b.className = 'gfx-btn min-h-[44px] rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm';
+        });
+        btn.className = 'gfx-btn min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-sm';
+      });
+    });
+  </script>
+
+
+</body></html>

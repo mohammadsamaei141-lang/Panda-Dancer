@@ -1,0 +1,6 @@
+{
+  "name": "Panda Beat",
+  "description": "3D neon rhythm arcade game with beat-synced tracks, customizable panda DJ costumes, and reactive WebGL gameplay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

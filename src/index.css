@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF2E93;
+  --color-on-primary: #120610;
+  --color-primary-container: #5C002E;
+  --color-on-primary-container: #FFD9E8;
+  --color-secondary: #00E5FF;
+  --color-on-secondary: #04181D;
+  --color-secondary-container: #004954;
+  --color-on-secondary-container: #C7F9FF;
+  --color-tertiary: #8B2CF5;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #3B0D73;
+  --color-on-tertiary-container: #EEDBFF;
+  --color-gold: #FFD166;
+  --color-on-gold: #1C1300;
+  --color-gold-container: #4D3700;
+  --color-on-gold-container: #FFEBA8;
+  --color-background: #0B0917;
+  --color-on-background: #F4F0FF;
+  --color-surface: #110E1F;
+  --color-surface-container-lowest: #090714;
+  --color-surface-container-low: #18142B;
+  --color-surface-container: #211C3B;
+  --color-surface-container-high: #2C264E;
+  --color-surface-container-highest: #383163;
+  --color-on-surface: #F4F0FF;
+  --color-on-surface-variant: #C2B9E0;
+  --color-outline: #584E82;
+  --color-outline-variant: #322B52;
+  --color-success: #22C55E;
+  --color-on-success: #051B0D;
+  --color-warning: #F59E0B;
+  --color-on-warning: #1C1000;
+  --color-error: #EF4444;
+  --color-on-error: #1C1C1C;
+
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Wix Madefor Display", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-mono-lg: 28px;
+  --text-mono-lg--line-height: 32px;
+  --text-mono-md: 16px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+
+  --ease-tap-snap: cubic-bezier(0.2, 0, 0, 1);
+  --ease-beat-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-panel-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0B0917;
+    color: #F4F0FF;
+    font-family: "Instrument Sans", sans-serif;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes popFeedback {
+  0% {
+    transform: translate(-50%, 0) scale(0.75);
+    opacity: 0;
+  }
+  28% {
+    transform: translate(-50%, -8px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -22px) scale(1);
+    opacity: 0;
+  }
+}
+
+.feedback-pop {
+  animation: popFeedback 650ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes panelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes starPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-18deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.18) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.star-pop {
+  animation: starPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes stagePulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.stage-pulse {
+  animation: stagePulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-pop,
+  .panel-enter,
+  .star-pop,
+  .stage-pulse {
+    animation: none !important;
+  }
+}

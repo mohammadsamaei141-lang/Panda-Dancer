@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Beat — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5254c147f9e08966===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF2E93',
+        'on-primary': '#120610',
+        'primary-container': '#5C002E',
+        'on-primary-container': '#FFD9E8',
+        'secondary': '#00E5FF',
+        'on-secondary': '#04181D',
+        'secondary-container': '#004954',
+        'on-secondary-container': '#C7F9FF',
+        'tertiary': '#8B2CF5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#3B0D73',
+        'on-tertiary-container': '#EEDBFF',
+        'gold': '#FFD166',
+        'on-gold': '#1C1300',
+        'gold-container': '#4D3700',
+        'on-gold-container': '#FFEBA8',
+        'background': '#0B0917',
+        'on-background': '#F4F0FF',
+        'surface': '#110E1F',
+        'surface-container-lowest': '#090714',
+        'surface-container-low': '#18142B',
+        'surface-container': '#211C3B',
+        'surface-container-high': '#2C264E',
+        'surface-container-highest': '#383163',
+        'on-surface': '#F4F0FF',
+        'on-surface-variant': '#C2B9E0',
+        'outline': '#584E82',
+        'outline-variant': '#322B52',
+        'success': '#22C55E',
+        'on-success': '#051B0D',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1000',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-snap': '80ms',
+        'beat-pop': '180ms',
+        'panel-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-snap': '0ms',
+        'beat-pop': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'beat-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden bg-surface flex flex-col justify-between">
+
+    <!-- Full-Bleed 3D Panda Mascot Neon Stage -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkDxoPi5snknZrNGl4F0SwRyZHmaSCM8efmzXoCtw_u20wUUucfJkXYX6FwkN3aKXT_IfGFdgkF2aCYA4pf4j1LzHXE18gCbBURV8FuPJIGE3sc3uogmIaqtGur2tVKK4n3GnfypQQiwGQJJ3l60fXCelf1xdLAClyc4_OIEPYJOcHjmbCnzmuSlPx5kF8BH6_0touYOZO8EeVDAZqCyljQDEZGoTKiiIi56J70iQ4c3kvGUlsyJIZoVBQ" alt="3D Panda Beat mascot wearing glowing neon headphones in a futuristic cyber stage" class="w-full h-full object-cover object-center" data-stitch-original-src="252a2e7383c920a7===../../images/panda_home_mascot.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-background/95 via-background/55 to-background/95"></div>
+    </div>
+
+    <!-- Top Bar: Coin Balance & Settings -->
+    <header class="relative z-10 px-gutter-lg pt-gutter-xl flex items-center justify-between gap-gutter-md">
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/40 text-on-gold-container">
+        <span class="material-symbols-outlined text-gold text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+        <span class="font-mono text-mono-sm text-gold tabular-nums" data-design-text-token="mono-sm">2,450</span>
+      </span>
+
+      <a href="../settings/Settings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open settings" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-transform duration-tap-snap ease-tap-snap active:scale-95 hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+        <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+      </a>
+    </header>
+
+    <!-- Game Title Lockup -->
+    <section class="relative z-10 px-gutter-lg pt-gutter-md text-center flex flex-col items-center gap-gutter-xs">
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-secondary/40 text-secondary font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">
+        3D Rhythm Arcade
+      </span>
+      <h1 class="font-display text-display-lg-mobile text-on-surface tracking-tight" data-design-text-token="display-lg-mobile">
+        PANDA BEAT
+      </h1>
+      <p class="font-body text-body-md text-on-surface px-gutter-md py-gutter-xs rounded-full bg-background/75 backdrop-blur-sm" data-design-text-token="body-md">
+        Hit the neon groove. Move to the beat.
+      </p>
+    </section>
+
+    <!-- Spacer to keep 3D Panda Mascot front and center -->
+    <div class="flex-1"></div>
+
+    <!-- Bottom Action Dock -->
+    <main class="relative z-10 px-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+      <!-- Featured Track Pill -->
+      <div class="rounded-xl bg-surface-container/85 border border-outline-variant px-gutter-lg py-gutter-md backdrop-blur-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx6U9B-KZV2HxkUDlELPpBTg3YIoa8uZI2L3EDO5Hu3uivaYRc8_utGP8GSxGAHG_p8P5X4fecfzd8LJeTL68-Sa5KxXOh4rRTKcuQVJJrdtsCephBS5bws0eL-KYKbUlzB1QXYqrrNESfIPT4japY8EPk_jNsFgSwPFB3noeZtzaWpZDmKEYJwdt2x6lFHoPWnfkE0SKQZNZ1IQPKH3xjRN0HYBxNzt3af_CNSZOj_J9vjoTGDWF_EiOgyw" alt="Cyber Bamboo album art" class="w-11 h-11 rounded-md object-cover border border-primary/50" data-stitch-original-src="ce186079f5a54843===../../images/album_cyber_bamboo.jpg">
+          <div class="flex flex-col">
+            <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Cyber Bamboo</span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Neon Koto • 132 BPM</span>
+          </div>
+        </div>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">Hard</span>
+        </span>
+      </div>
+
+      <!-- Glowing PLAY Button -->
+      <a href="../main-gameplay/MainGameplay.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[60px] w-full px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-display text-headline-md shadow-xl shadow-primary/40 transition-transform duration-tap-snap ease-tap-snap active:scale-95 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="headline-md">PLAY NOW</span>
+      </a>
+
+      <!-- Secondary Navigation: Music Selection & Panda Shop -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <a href="../music-selection/MusicSelection.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-lg py-gutter-md rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg transition-transform duration-tap-snap ease-tap-snap active:scale-95 hover:border-secondary">
+          <span class="material-symbols-outlined text-secondary" aria-hidden="true">library_music</span>
+          <span data-design-text-token="label-lg">Songs</span>
+        </a>
+
+        <a href="../panda-shop/PandaShop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-lg py-gutter-md rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg transition-transform duration-tap-snap ease-tap-snap active:scale-95 hover:border-gold">
+          <span class="material-symbols-outlined text-gold" aria-hidden="true">checkroom</span>
+          <span data-design-text-token="label-lg">Panda Shop</span>
+        </a>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Beat — Panda Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5254c147f9e08966===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF2E93',
+        'on-primary': '#120610',
+        'primary-container': '#5C002E',
+        'on-primary-container': '#FFD9E8',
+        'secondary': '#00E5FF',
+        'on-secondary': '#04181D',
+        'secondary-container': '#004954',
+        'on-secondary-container': '#C7F9FF',
+        'tertiary': '#8B2CF5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#3B0D73',
+        'on-tertiary-container': '#EEDBFF',
+        'gold': '#FFD166',
+        'on-gold': '#1C1300',
+        'gold-container': '#4D3700',
+        'on-gold-container': '#FFEBA8',
+        'background': '#0B0917',
+        'on-background': '#F4F0FF',
+        'surface': '#110E1F',
+        'surface-container-lowest': '#090714',
+        'surface-container-low': '#18142B',
+        'surface-container': '#211C3B',
+        'surface-container-high': '#2C264E',
+        'surface-container-highest': '#383163',
+        'on-surface': '#F4F0FF',
+        'on-surface-variant': '#C2B9E0',
+        'outline': '#584E82',
+        'outline-variant': '#322B52',
+        'success': '#22C55E',
+        'on-success': '#051B0D',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1000',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-snap': '80ms',
+        'beat-pop': '180ms',
+        'panel-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-snap': '0ms',
+        'beat-pop': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'beat-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+
+    <!-- Top Navigation Header -->
+    <header class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-display text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Panda Shop</h1>
+
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/40 text-on-gold-container">
+        <span class="material-symbols-outlined text-gold text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+        <span id="shop-coins" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2,450</span>
+      </span>
+    </header>
+
+    <!-- Category Filter Pills -->
+    <nav class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" aria-label="Costume categories">
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">All Sets</button>
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">Headphones</button>
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">Hoodies</button>
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">Skins</button>
+    </nav>
+
+    <!-- 3D Panda Costume Grid -->
+    <main class="flex-1 grid grid-cols-2 gap-gutter-md items-stretch">
+      <!-- Item 1: Equipped -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container border-2 border-secondary/70 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDh2WosUxoe3lptheYqnjpq9-8_r2a6EAgITFbavO1AD3giG4ycctPcj0BCfYaOJesGNHvwEgsoRWM1kTo8AmYFvHsQwyhu4yVkgn_JUMf4-uPrMgDUEYeNJ-NnIWZosqPqDlVYry-zb1EdqAkT8qa6ysHqQPpNDe1uxpC-eyh-D4gpvYiQp13LzNQWAzd-WZoNYiasQHZ5_TOWwKvsFGWDJix6cwexNNS0K6F8mxB5QvpWamwKKZR9HXPSyw" alt="Sakura Neon Panda costume" class="w-full h-36 rounded-md object-cover object-top" data-stitch-original-src="79939eff853ed56d===../../images/shop_panda_sakura.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Sakura Beat</h2>
+            <p class="font-body text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Neon Pink Headphones</p>
+          </div>
+        </div>
+        <button type="button" class="w-full min-h-[40px] rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">Equipped</span>
+        </button>
+      </article>
+
+      <!-- Item 2: Unlockable -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAI__sGKY3LCThDDAigfX9B5FIgY_2NOhhUJw7Saf4e8EcQCJkMW_5ZQvYWNsorl-nFBXAlYWCO7AvlVQJbEm_YXOEYpShy5OFgp-4eJC_94dvG-T4qFKF_qwVLy-q0mfO8pKqv-QGrLxw7x__Oo7NKbbGfCNkuSyCpyq8yl2Nv72NOXgOwVPxtlSWNOxwKYyAl05r4e4WBurwibjKdA4zYKHfiQfGhNkE1rfX1ZxETAgFyC6PF2Eey200" alt="Cyber Visor Panda costume" class="w-full h-36 rounded-md object-cover object-top" data-stitch-original-src="806dbb747fc85fd8===../../images/shop_panda_cyber.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Cyber Visor</h2>
+            <p class="font-body text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Cyan Techwear Hoodie</p>
+          </div>
+        </div>
+        <button type="button" data-price="1200" class="buy-btn w-full min-h-[40px] rounded-full bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+          <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono tabular-nums" data-design-text-token="label-sm">1,200</span>
+        </button>
+      </article>
+
+      <!-- Item 3: Unlockable -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrtyWg-SLVeOLf1_Tj33411G2_8suZG_2QZPPVHUK4at6eW_Iwa23UIqozzFYNPULdJiiNeax-YUNvZJALSZMWl3Ff3DP_nbWQ9WpJ1hXXrui5FUTXGwG3u-Oi82xyg5Dgxsvq_4z8dTNxIFGVQo4z2eQAGjhcEvKQ5ArUAqCPq6rzvCZjpLiR9yo87yI7M8VPM_xweKVoxGabVuA0t7Nvf7dd1Hin4p3Xec89hIAMp_Au2Lk9lPMrUEFFTQ" alt="Galaxy Kitty Panda costume" class="w-full h-36 rounded-md object-cover object-top" data-stitch-original-src="93a77e345c0c7f08===../../images/shop_panda_galaxy.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Galaxy Echo</h2>
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Holo Cat-Ear Set</p>
+          </div>
+        </div>
+        <button type="button" data-price="1800" class="buy-btn w-full min-h-[40px] rounded-full bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+          <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono tabular-nums" data-design-text-token="label-sm">1,800</span>
+        </button>
+      </article>
+
+      <!-- Item 4: Premium Gold -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container-low border border-gold/40 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgUaaXTeqWObO1MmDyYmzKr8QzLBzNryCS7fu4iPgw8QZhFML8lXWvcPpRSow-oSl4t3nSVkm5D7M8ZvBkm5eytNShbt8sjNC-P1Jhp5NIArbLEl37yOn68MCVZLIr48GsNJavxkSiZhqMbl_23w-GSt8M_QbDa-BBkqjAn4ZGIc7GbwavWpGbo0ErfaTckCO3UjxcMZd13o9I3u7oSuYoHQq6wK_BlmInN_Npy_agWWlIilh73zOgOPE" alt="Golden Crown DJ Panda costume" class="w-full h-36 rounded-md object-cover object-top" data-stitch-original-src="9d42739e1a29c632===../../images/shop_panda_gold.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">King Gold DJ</h2>
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Crown &amp; Varsity Set</p>
+          </div>
+        </div>
+        <button type="button" data-price="3500" class="buy-btn w-full min-h-[40px] rounded-full bg-gold text-on-gold font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+          <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono tabular-nums" data-design-text-token="label-sm">3,500</span>
+        </button>
+      </article>
+    </main>
+
+    <!-- Bottom Quick Navigation -->
+    <footer class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center py-gutter-sm rounded-lg text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../music-selection/MusicSelection.html" class="flex flex-col items-center justify-center py-gutter-sm rounded-lg text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined" aria-hidden="true">library_music</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Songs</span>
+      </a>
+      <a href="../panda-shop/PandaShop.html" class="flex flex-col items-center justify-center py-gutter-sm rounded-lg text-gold bg-gold-container/30">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">checkroom</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Shop</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    let coins = 2450;
+    const coinEl = document.getElementById('shop-coins');
+    document.querySelectorAll('.buy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const price = parseInt(btn.getAttribute('data-price'), 10);
+        if (coins >= price) {
+          coins -= price;
+          coinEl.textContent = coins.toLocaleString('en-US');
+          btn.className = 'w-full min-h-[40px] rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm';
+          btn.innerHTML = '<span data-design-text-token="label-sm">Equipped</span>';
+          btn.disabled = true;
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

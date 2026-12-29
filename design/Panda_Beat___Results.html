@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Beat — Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5254c147f9e08966===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF2E93',
+        'on-primary': '#120610',
+        'primary-container': '#5C002E',
+        'on-primary-container': '#FFD9E8',
+        'secondary': '#00E5FF',
+        'on-secondary': '#04181D',
+        'secondary-container': '#004954',
+        'on-secondary-container': '#C7F9FF',
+        'tertiary': '#8B2CF5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#3B0D73',
+        'on-tertiary-container': '#EEDBFF',
+        'gold': '#FFD166',
+        'on-gold': '#1C1300',
+        'gold-container': '#4D3700',
+        'on-gold-container': '#FFEBA8',
+        'background': '#0B0917',
+        'on-background': '#F4F0FF',
+        'surface': '#110E1F',
+        'surface-container-lowest': '#090714',
+        'surface-container-low': '#18142B',
+        'surface-container': '#211C3B',
+        'surface-container-high': '#2C264E',
+        'surface-container-highest': '#383163',
+        'on-surface': '#F4F0FF',
+        'on-surface-variant': '#C2B9E0',
+        'outline': '#584E82',
+        'outline-variant': '#322B52',
+        'success': '#22C55E',
+        'on-success': '#051B0D',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1000',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-snap': '80ms',
+        'beat-pop': '180ms',
+        'panel-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-snap': '0ms',
+        'beat-pop': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'beat-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+      <a href="../music-selection/MusicSelection.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to song list" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <span class="font-label text-label-lg text-secondary uppercase tracking-wider" data-design-text-token="label-lg">Stage Clear!</span>
+
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/40 text-on-gold-container">
+        <span class="material-symbols-outlined text-gold text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+180</span>
+      </span>
+    </header>
+
+    <!-- Main Results Summary -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-lg">
+      <!-- Track Info & 3-Star Rating -->
+      <div class="flex flex-col items-center gap-gutter-sm text-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx6U9B-KZV2HxkUDlELPpBTg3YIoa8uZI2L3EDO5Hu3uivaYRc8_utGP8GSxGAHG_p8P5X4fecfzd8LJeTL68-Sa5KxXOh4rRTKcuQVJJrdtsCephBS5bws0eL-KYKbUlzB1QXYqrrNESfIPT4japY8EPk_jNsFgSwPFB3noeZtzaWpZDmKEYJwdt2x6lFHoPWnfkE0SKQZNZ1IQPKH3xjRN0HYBxNzt3af_CNSZOj_J9vjoTGDWF_EiOgyw" alt="Cyber Bamboo album artwork" class="w-20 h-20 rounded-lg object-cover border-2 border-primary/60 shadow-lg shadow-primary/25" data-stitch-original-src="ce186079f5a54843===../../images/album_cyber_bamboo.jpg">
+        <h1 class="font-display text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Cyber Bamboo</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Neon Koto • Hard</p>
+
+        <!-- Three-Star Rating -->
+        <div class="flex items-center justify-center gap-gutter-md pt-gutter-xs" aria-label="3 out of 3 stars">
+          <span class="material-symbols-outlined text-gold text-display-lg-mobile" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-gold text-display-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-gold text-display-lg-mobile" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        </div>
+      </div>
+
+      <!-- Final Score Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-md">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">Final Score</span>
+        <span class="font-mono text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">284,920</span>
+
+        <div class="w-full grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Max Combo</span>
+            <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">86x</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Accuracy</span>
+            <span class="font-mono text-mono-md text-gold tabular-nums" data-design-text-token="mono-md">97.4%</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Perfect / Good / Miss Breakdown -->
+      <div class="w-full grid grid-cols-3 gap-gutter-md">
+        <div class="rounded-lg bg-surface-container-low border border-gold/40 p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Perfect</span>
+          <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">142</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-secondary/40 p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">Good</span>
+          <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">14</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-error/40 p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-error uppercase" data-design-text-token="label-sm">Miss</span>
+          <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">2</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Action Buttons: Retry & Next Song -->
+    <footer class="grid grid-cols-2 gap-gutter-md pb-gutter-md">
+      <a href="../main-gameplay/MainGameplay.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-lg py-gutter-md rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+        <span class="material-symbols-outlined text-secondary" aria-hidden="true">replay</span>
+        <span data-design-text-token="label-lg">Retry</span>
+      </a>
+
+      <a href="../music-selection/MusicSelection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-lg shadow-primary/30 transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+        <span data-design-text-token="label-lg">Next Song</span>
+        <span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,1638 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Beat — Gameplay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5254c147f9e08966===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF2E93',
+        'on-primary': '#120610',
+        'primary-container': '#5C002E',
+        'on-primary-container': '#FFD9E8',
+        'secondary': '#00E5FF',
+        'on-secondary': '#04181D',
+        'secondary-container': '#004954',
+        'on-secondary-container': '#C7F9FF',
+        'tertiary': '#8B2CF5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#3B0D73',
+        'on-tertiary-container': '#EEDBFF',
+        'gold': '#FFD166',
+        'on-gold': '#1C1300',
+        'gold-container': '#4D3700',
+        'on-gold-container': '#FFEBA8',
+        'background': '#0B0917',
+        'on-background': '#F4F0FF',
+        'surface': '#110E1F',
+        'surface-container-lowest': '#090714',
+        'surface-container-low': '#18142B',
+        'surface-container': '#211C3B',
+        'surface-container-high': '#2C264E',
+        'surface-container-highest': '#383163',
+        'on-surface': '#F4F0FF',
+        'on-surface-variant': '#C2B9E0',
+        'outline': '#584E82',
+        'outline-variant': '#322B52',
+        'success': '#22C55E',
+        'on-success': '#051B0D',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1000',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-snap': '80ms',
+        'beat-pop': '180ms',
+        'panel-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-snap': '0ms',
+        'beat-pop': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'beat-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes popFeedback {
+      0% { transform: translate(-50%, 0) scale(0.75); opacity: 0; }
+      30% { transform: translate(-50%, -8px) scale(1.1); opacity: 1; }
+      100% { transform: translate(-50%, -22px) scale(1); opacity: 0; }
+    }
+    .feedback-pop {
+      animation: popFeedback 650ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden bg-background flex flex-col justify-between">
+
+    <!-- 3D Stage Viewport (Touch-Only Direct Note Tapping, WebGL with 2D-3D Fallback) -->
+    <div id="stage-container" class="absolute inset-0 z-0 pointer-events-auto touch-none select-none cursor-pointer">
+      <canvas id="game-canvas" class="w-full h-full block"></canvas>
+    </div>
+
+    <!-- Top Gameplay HUD -->
+    <header class="relative z-20 px-gutter-lg pt-gutter-lg pb-gutter-sm flex flex-col gap-gutter-md bg-gradient-to-b from-background/90 via-background/55 to-transparent pointer-events-none">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- Pause Button -->
+        <button id="pause-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause game" class="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-transform duration-tap-snap ease-tap-snap active:scale-95 hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+        </button>
+
+        <!-- Score Center -->
+        <div class="flex flex-col items-center">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Score</span>
+          <span id="score-value" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">128,450</span>
+        </div>
+
+        <!-- Coin Balance -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/40 text-on-gold-container">
+          <span class="material-symbols-outlined text-gold text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span id="coin-value" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2,450</span>
+        </span>
+      </div>
+
+      <!-- Music Progress Bar & Track Info -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">music_note</span>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Cyber Bamboo — Neon Koto</span>
+          </div>
+          <span id="track-time" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">01:18 / 02:24</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-container/80 border border-outline-variant overflow-hidden">
+          <div id="music-progress" class="h-full w-3/5 rounded-full bg-gradient-to-r from-primary via-tertiary to-secondary"></div>
+        </div>
+      </div>
+
+      <!-- Combo Counter -->
+      <div class="flex items-center justify-center pt-gutter-xs">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-full bg-surface-container/80 border border-primary/50 backdrop-blur-md">
+          <span id="combo-value" class="font-mono text-mono-md text-gold tabular-nums" data-design-text-token="mono-md">42x</span>
+          <span class="font-headline text-label-lg text-primary uppercase tracking-wider" data-design-text-token="label-lg">Combo</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Stage Overlay: Hit Judgment Callouts (Perfect / Good / Miss) -->
+    <main class="relative z-10 flex-1 flex items-end justify-center pb-gutter-xl pointer-events-none">
+      <div id="judgment-layer" class="relative w-full h-24">
+        <div id="judgment-badge" class="absolute left-1/2 bottom-2 -translate-x-1/2 px-gutter-lg py-gutter-xs rounded-full bg-surface-container/90 border border-gold/60 backdrop-blur-md shadow-lg shadow-gold/20">
+          <span id="judgment-text" class="font-display text-headline-md text-gold tracking-wide" data-design-text-token="headline-md">PERFECT!</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Pause Modal Overlay -->
+    <div id="pause-modal" hidden class="absolute inset-0 z-30 bg-background/85 backdrop-blur-md flex items-center justify-center p-gutter-xl">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-xs rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg text-center">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-display text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Game Paused</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cyber Bamboo • 54% Complete</p>
+        </header>
+        <div class="flex flex-col gap-gutter-md">
+          <button id="resume-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-lg shadow-primary/30 transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+            <span data-design-text-token="label-lg">Resume Track</span>
+          </button>
+          <button id="restart-btn" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg transition-transform duration-tap-snap ease-tap-snap active:scale-95">
+            <span data-design-text-token="label-lg">Restart Song</span>
+          </button>
+          <a href="../music-selection/MusicSelection.html" class="inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">Exit to Songs</span>
+          </a>
+        </div>
+      </article>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('game-canvas');
+      const scoreEl = document.getElementById('score-value');
+      const comboEl = document.getElementById('combo-value');
+      const judgmentBadge = document.getElementById('judgment-badge');
+      const judgmentText = document.getElementById('judgment-text');
+      const pauseBtn = document.getElementById('pause-btn');
+      const pauseModal = document.getElementById('pause-modal');
+      const resumeBtn = document.getElementById('resume-btn');
+      const restartBtn = document.getElementById('restart-btn');
+
+      let score = 128450;
+      let combo = 42;
+      let isPaused = false;
+      let leftHipTarget = 0;
+      let rightHipTarget = 0;
+      let leftHipCurrent = 0;
+      let rightHipCurrent = 0;
+      let leftHipTimer = 0;
+      let rightHipTimer = 0;
+
+      // Floating energy capsules along 3 lanes: 0 (Left), 1 (Both/Center), 2 (Right)
+      const tiles = [
+        { lane: 0, z: -18, hit: false, impactTimer: 0, missFade: 0, gold: false },
+        { lane: 2, z: -13, hit: false, impactTimer: 0, missFade: 0, gold: false },
+        { lane: 1, z: -8, hit: false, impactTimer: 0, missFade: 0, gold: true },
+        { lane: 0, z: -4, hit: false, impactTimer: 0, missFade: 0, gold: false },
+        { lane: 2, z: -1.5, hit: false, impactTimer: 0, missFade: 0, gold: false },
+        { lane: 1, z: -23, hit: false, impactTimer: 0, missFade: 0, gold: false },
+        { lane: 0, z: -28, hit: false, impactTimer: 0, missFade: 0, gold: true },
+        { lane: 2, z: -33, hit: false, impactTimer: 0, missFade: 0, gold: false }
+      ];
+      const particles = [];
+      const explosions = [];
+      const trailSparks = [];
+      const hitFlashes = [0, 0, 0];
+
+      function showJudgment(label, colorClass, borderClass) {
+        judgmentText.textContent = label;
+        judgmentText.className = 'font-display text-headline-md tracking-wide ' + colorClass;
+        judgmentBadge.className = 'absolute left-1/2 bottom-2 -translate-x-1/2 px-gutter-lg py-gutter-xs rounded-full bg-surface-container/90 border backdrop-blur-md shadow-lg feedback-pop ' + borderClass;
+        void judgmentBadge.offsetWidth;
+      }
+
+      function spawnExplosion(lane, zPos, isGold, accuracy) {
+        const lanePalettes = [
+          ['#FF2E93', '#8B2CF5', '#FF85C2'],
+          ['#8B2CF5', '#FF2E93', '#00E5FF'],
+          ['#00E5FF', '#00F5D4', '#8B2CF5']
+        ];
+        const palette = isGold ? ['#FFD166', '#FFF3B8', '#00E5FF'] : lanePalettes[lane];
+        const isPerfect = accuracy === 'perfect';
+
+        hitFlashes[lane] = isPerfect ? 1.0 : 0.55;
+
+        // Stage A & B: Coordinated shockwave + 2-3 expanding neon energy rings at exact note position
+        explosions.push({
+          lane: lane,
+          z: zPos,
+          life: 1.0,
+          isPerfect: isPerfect,
+          color: palette[0],
+          accentColor: palette[1],
+          ringCount: isPerfect ? 3 : 2
+        });
+
+        // Radial burst particles & small luminous fragments
+        const count = isPerfect ? 24 : 11;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+          const speed = (isPerfect ? 0.065 : 0.04) + Math.random() * (isPerfect ? 0.11 : 0.06);
+          particles.push({
+            lane: lane,
+            zBase: zPos,
+            xOffset: Math.cos(angle) * 0.18,
+            yOffset: 0.08 + Math.random() * 0.15,
+            zOffset: Math.sin(angle) * 0.14,
+            vx: Math.cos(angle) * speed,
+            vy: 0.035 + Math.random() * (isPerfect ? 0.11 : 0.065),
+            vz: Math.sin(angle) * speed * 0.75,
+            size: (isPerfect ? 0.07 : 0.045) + Math.random() * (isPerfect ? 0.075 : 0.04),
+            isFragment: i % 4 === 0,
+            life: 1.0,
+            decay: isPerfect ? 0.032 : 0.046,
+            color: i % 5 === 0 ? '#FFFFFF' : palette[i % palette.length]
+          });
+        }
+      }
+
+      const stageContainer = document.getElementById('stage-container');
+      let activeTapDetector = null;
+
+      function triggerPandaHip(side) {
+        if (isPaused) return;
+        if (side === 'left' || side === 'both') {
+          leftHipTarget = 1;
+          leftHipTimer = 14;
+        }
+        if (side === 'right' || side === 'both') {
+          rightHipTarget = 1;
+          rightHipTimer = 14;
+        }
+      }
+
+      function registerNoteHit(tile) {
+        if (!tile || tile.hit) return; // Prevent accidental repeated hits on same note
+        const side = tile.lane === 0 ? 'left' : tile.lane === 2 ? 'right' : 'both';
+        const dist = Math.abs(tile.z - 0.8);
+        triggerPandaHip(side);
+
+        if (dist <= 3.1) {
+          const wasGold = !!tile.gold;
+          const isPerfect = dist <= 1.35 || (wasGold && dist <= 1.9);
+          const accuracy = isPerfect ? 'perfect' : 'good';
+
+          // Lock note immediately & start Stage A impact compression/dissolve
+          tile.hit = true;
+          tile.impactTimer = 1.0;
+
+          spawnExplosion(tile.lane, tile.z, wasGold, accuracy);
+          if (isPerfect) {
+            score += wasGold ? 500 : 350;
+            combo += 1;
+            showJudgment('PERFECT!', 'text-gold', 'border-gold/70 shadow-gold/30');
+          } else {
+            score += 180;
+            combo += 1;
+            showJudgment('GOOD', 'text-secondary', 'border-secondary/70 shadow-secondary/30');
+          }
+        } else {
+          // Tapped too early while note is far up the track -> MISS (no hit explosion)
+          tile.missFade = 1.0;
+          combo = 0;
+          showJudgment('MISS', 'text-error', 'border-error/70 shadow-error/30');
+        }
+        scoreEl.textContent = score.toLocaleString('en-US');
+        comboEl.textContent = combo + 'x';
+      }
+
+      function registerMiss(tile) {
+        if (tile) tile.missFade = 1.0;
+        combo = 0;
+        comboEl.textContent = '0x';
+        showJudgment('MISS', 'text-error', 'border-error/70 shadow-error/30');
+      }
+
+      stageContainer.addEventListener('pointerdown', function (e) {
+        if (isPaused) return;
+        if (typeof activeTapDetector === 'function') {
+          activeTapDetector(e.clientX, e.clientY);
+        }
+      });
+
+      // Optional keyboard fallback for desktop previewing (no visible buttons)
+      window.addEventListener('keydown', function (e) {
+        if (isPaused) return;
+        let targetLane = -1;
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') targetLane = 0;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') targetLane = 2;
+        if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') targetLane = 1;
+        if (targetLane === -1) return;
+        let bestTile = null;
+        let bestDist = 99;
+        for (let i = 0; i < tiles.length; i++) {
+          if (!tiles[i].hit && tiles[i].lane === targetLane) {
+            const d = Math.abs(tiles[i].z - 0.8);
+            if (d < bestDist) {
+              bestDist = d;
+              bestTile = tiles[i];
+            }
+          }
+        }
+        if (bestTile && bestDist <= 3.1) {
+          registerNoteHit(bestTile);
+        } else {
+          triggerPandaHip(targetLane === 0 ? 'left' : targetLane === 2 ? 'right' : 'both');
+          registerMiss(bestTile);
+        }
+      });
+
+      pauseBtn.addEventListener('click', function () {
+        isPaused = true;
+        pauseModal.hidden = false;
+      });
+      resumeBtn.addEventListener('click', function () {
+        isPaused = false;
+        pauseModal.hidden = true;
+      });
+      restartBtn.addEventListener('click', function () {
+        score = 0;
+        combo = 0;
+        scoreEl.textContent = '0';
+        comboEl.textContent = '0x';
+        isPaused = false;
+        pauseModal.hidden = true;
+      });
+
+      // Try Three.js WebGL 3D scene first, with seamless 3D-perspective Canvas 2D fallback
+      let useWebGL = false;
+      try {
+        if (typeof THREE !== 'undefined') {
+          const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          const container = document.getElementById('stage-container');
+          const w = container.clientWidth || 390;
+          const h = container.clientHeight || 844;
+          renderer.setSize(w, h, false);
+
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x0b0917, 0.032);
+
+          const camera = new THREE.PerspectiveCamera(58, w / h, 0.1, 100);
+          camera.position.set(0, 4.6, 7.2);
+          camera.lookAt(0, 0.2, -5.5);
+
+          // Lighting
+          scene.add(new THREE.AmbientLight(0x8b2cf5, 0.85));
+          const pinkLight = new THREE.PointLight(0xff2e93, 2.6, 25);
+          pinkLight.position.set(-4, 5, 2);
+          scene.add(pinkLight);
+          const cyanLight = new THREE.PointLight(0x00e5ff, 2.6, 25);
+          cyanLight.position.set(4, 5, 2);
+          scene.add(cyanLight);
+          const rimLight = new THREE.DirectionalLight(0xffffff, 1.1);
+          rimLight.position.set(0, 8, 6);
+          scene.add(rimLight);
+
+          // 3-Lane Futuristic Track (occupies middle and lower screen, starting cleanly below panda)
+          const trackGeo = new THREE.PlaneGeometry(5.6, 24, 6, 16);
+          const trackMat = new THREE.MeshStandardMaterial({
+            color: 0x16112b,
+            roughness: 0.25,
+            metalness: 0.65
+          });
+          const track = new THREE.Mesh(trackGeo, trackMat);
+          track.rotation.x = -Math.PI / 2;
+          track.position.set(0, -0.55, -5);
+          scene.add(track);
+
+          // Glowing Lane Rails
+          const railColors = [0xff2e93, 0x8b2cf5, 0x8b2cf5, 0x00e5ff];
+          const railX = [-2.7, -0.9, 0.9, 2.7];
+          railX.forEach(function (rx, idx) {
+            const rail = new THREE.Mesh(
+              new THREE.BoxGeometry(0.08, 0.08, 24),
+              new THREE.MeshBasicMaterial({ color: railColors[idx] })
+            );
+            rail.position.set(rx, -0.51, -5);
+            scene.add(rail);
+          });
+
+          // Hit Zone Bar
+          const hitBar = new THREE.Mesh(
+            new THREE.BoxGeometry(5.5, 0.06, 0.28),
+            new THREE.MeshBasicMaterial({ color: 0xffd166 })
+          );
+          hitBar.position.set(0, -0.5, 0.8);
+          scene.add(hitBar);
+
+          // 3D Panda Character (smaller, positioned in upper playable area, clearly separated above track)
+          const panda = new THREE.Group();
+          panda.position.set(0, 3.85, 1.1);
+          panda.scale.set(0.46, 0.46, 0.46);
+
+          const blackFurMat = new THREE.MeshStandardMaterial({ color: 0x1b1926, roughness: 0.55 });
+          const whiteFurMat = new THREE.MeshStandardMaterial({ color: 0xf7f5ff, roughness: 0.45 });
+          const hoodieMat = new THREE.MeshStandardMaterial({ color: 0x211d36, roughness: 0.5, metalness: 0.15 });
+          const neonPinkMat = new THREE.MeshBasicMaterial({ color: 0xff2e93 });
+          const neonCyanMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+
+          // Torso (Stylish Black Hoodie)
+          const torso = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 24), hoodieMat);
+          torso.scale.set(1.05, 1.1, 0.85);
+          torso.position.set(0, 0.3, 0);
+          panda.add(torso);
+
+          // Hoodie Hood (back view)
+          const hood = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 20), hoodieMat);
+          hood.scale.set(1.1, 0.75, 0.75);
+          hood.position.set(0, 0.72, 0.22);
+          panda.add(hood);
+
+          // Independent Left Hip Area
+          const leftHipGroup = new THREE.Group();
+          leftHipGroup.position.set(-0.34, -0.22, 0);
+          const leftHipMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 20), whiteFurMat);
+          leftHipMesh.scale.set(1.05, 0.95, 0.95);
+          leftHipGroup.add(leftHipMesh);
+          const leftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.45, 16), blackFurMat);
+          leftLeg.position.set(-0.04, -0.34, 0);
+          leftHipGroup.add(leftLeg);
+          const leftGlowRing = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.03, 12, 24), neonPinkMat);
+          leftGlowRing.rotation.x = Math.PI / 2;
+          leftHipGroup.add(leftGlowRing);
+          panda.add(leftHipGroup);
+
+          // Independent Right Hip Area
+          const rightHipGroup = new THREE.Group();
+          rightHipGroup.position.set(0.34, -0.22, 0);
+          const rightHipMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 20), whiteFurMat);
+          rightHipMesh.scale.set(1.05, 0.95, 0.95);
+          rightHipGroup.add(rightHipMesh);
+          const rightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.45, 16), blackFurMat);
+          rightLeg.position.set(0.04, -0.34, 0);
+          rightHipGroup.add(rightLeg);
+          const rightGlowRing = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.03, 12, 24), neonCyanMat);
+          rightGlowRing.rotation.x = Math.PI / 2;
+          rightHipGroup.add(rightGlowRing);
+          panda.add(rightHipGroup);
+
+          // Cute Fluffy Tail
+          const tail = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), whiteFurMat);
+          tail.position.set(0, -0.18, 0.48);
+          panda.add(tail);
+
+          // Large Round Head
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.58, 28, 28), whiteFurMat);
+          head.scale.set(1.12, 0.98, 1.0);
+          head.position.set(0, 1.18, 0);
+          panda.add(head);
+
+          // Cute Round Ears
+          const earL = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 18), blackFurMat);
+          earL.position.set(-0.46, 1.62, 0.02);
+          panda.add(earL);
+          const earR = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 18), blackFurMat);
+          earR.position.set(0.46, 1.62, 0.02);
+          panda.add(earR);
+
+          // Glowing Neon Headphones
+          const band = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.06, 12, 32, Math.PI), blackFurMat);
+          band.position.set(0, 1.24, 0);
+          panda.add(band);
+          const cupL = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 20), blackFurMat);
+          cupL.rotation.z = Math.PI / 2;
+          cupL.position.set(-0.64, 1.18, 0);
+          panda.add(cupL);
+          const cupLGlow = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.035, 10, 24), neonPinkMat);
+          cupLGlow.rotation.y = Math.PI / 2;
+          cupLGlow.position.set(-0.72, 1.18, 0);
+          panda.add(cupLGlow);
+          const cupR = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 20), blackFurMat);
+          cupR.rotation.z = Math.PI / 2;
+          cupR.position.set(0.64, 1.18, 0);
+          panda.add(cupR);
+          const cupRGlow = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.035, 10, 24), neonCyanMat);
+          cupRGlow.rotation.y = Math.PI / 2;
+          cupRGlow.position.set(0.72, 1.18, 0);
+          panda.add(cupRGlow);
+
+          scene.add(panda);
+
+          // Helper textures for soft neon outer glow & animated light trails
+          function createGlowTexture() {
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 128;
+            const g = c.getContext('2d');
+            const grad = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+            grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+            grad.addColorStop(0.35, 'rgba(255,255,255,0.45)');
+            grad.addColorStop(0.7, 'rgba(255,255,255,0.12)');
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, 128, 128);
+            return new THREE.CanvasTexture(c);
+          }
+          function createTrailTexture() {
+            const c = document.createElement('canvas');
+            c.width = 64;
+            c.height = 128;
+            const g = c.getContext('2d');
+            const grad = g.createLinearGradient(0, 128, 0, 0);
+            grad.addColorStop(0, 'rgba(255,255,255,0.75)');
+            grad.addColorStop(0.4, 'rgba(255,255,255,0.28)');
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, 64, 128);
+            return new THREE.CanvasTexture(c);
+          }
+          const glowTex = createGlowTexture();
+          const trailTex = createTrailTexture();
+
+          // Smooth neon gradient texture for polished 3D square tiles
+          function createTileGradientTexture(c1, c2, c3) {
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 128;
+            const g = c.getContext('2d');
+            const grad = g.createLinearGradient(0, 0, 128, 128);
+            grad.addColorStop(0, c1);
+            grad.addColorStop(0.55, c2);
+            grad.addColorStop(1, c3);
+            g.fillStyle = grad;
+            g.fillRect(0, 0, 128, 128);
+            return new THREE.CanvasTexture(c);
+          }
+
+          const tileTextures = [
+            createTileGradientTexture('#FF5CB3', '#FF2E93', '#8B2CF5'),
+            createTileGradientTexture('#B26EFF', '#8B2CF5', '#FF2E93'),
+            createTileGradientTexture('#5CF2FF', '#00E5FF', '#00F5D4')
+          ];
+          const goldTileTexture = createTileGradientTexture('#FFF5C0', '#FFD166', '#00E5FF');
+
+          // Helper for a square shape with moderately rounded corners
+          function createRoundedSquareShape(size, radius) {
+            const s = new THREE.Shape();
+            const h = size / 2;
+            const r = Math.min(radius, h * 0.45);
+            s.moveTo(-h + r, -h);
+            s.lineTo(h - r, -h);
+            s.quadraticCurveTo(h, -h, h, -h + r);
+            s.lineTo(h, h - r);
+            s.quadraticCurveTo(h, h, h - r, h);
+            s.lineTo(-h + r, h);
+            s.quadraticCurveTo(-h, h, -h, h - r);
+            s.lineTo(-h, -h + r);
+            s.quadraticCurveTo(-h, -h, -h + r, -h);
+            return s;
+          }
+
+          // Helper for a crisp neon square outline ring on top of the tile
+          function createRoundedSquareOutlineShape(outerSize, outerR, innerSize, innerR) {
+            const outer = createRoundedSquareShape(outerSize, outerR);
+            const hole = new THREE.Path();
+            const ih = innerSize / 2;
+            const ir = Math.min(innerR, ih * 0.45);
+            hole.moveTo(-ih + ir, -ih);
+            hole.lineTo(-ih, -ih + ir);
+            hole.lineTo(-ih, ih - ir);
+            hole.quadraticCurveTo(-ih, ih, -ih + ir, ih);
+            hole.lineTo(ih - ir, ih);
+            hole.quadraticCurveTo(ih, ih, ih, ih - ir);
+            hole.lineTo(ih, -ih + ir);
+            hole.quadraticCurveTo(ih, -ih, ih - ir, -ih);
+            hole.lineTo(-ih + ir, -ih);
+            outer.holes.push(hole);
+            return outer;
+          }
+
+          // 3D Square Tile Geometry: equal width & depth, moderately rounded corners, subtle bevel & flat top
+          const squareShape = createRoundedSquareShape(1.12, 0.2);
+          const tileCoreGeo = new THREE.ExtrudeGeometry(squareShape, {
+            depth: 0.11,
+            bevelEnabled: true,
+            bevelSegments: 3,
+            steps: 1,
+            bevelSize: 0.03,
+            bevelThickness: 0.03,
+            curveSegments: 12
+          });
+          tileCoreGeo.rotateX(-Math.PI / 2);
+          tileCoreGeo.center();
+
+          // Outer neon rim base around the square tile
+          const rimShape = createRoundedSquareShape(1.22, 0.23);
+          const tileRimGeo = new THREE.ExtrudeGeometry(rimShape, {
+            depth: 0.06,
+            bevelEnabled: false,
+            curveSegments: 12
+          });
+          tileRimGeo.rotateX(-Math.PI / 2);
+          tileRimGeo.center();
+
+          // Crisp top-edge neon border outline
+          const topBorderShape = createRoundedSquareOutlineShape(1.14, 0.2, 1.0, 0.16);
+          const topBorderGeo = new THREE.ShapeGeometry(topBorderShape, 12);
+          topBorderGeo.rotateX(-Math.PI / 2);
+
+          // Floating 3D Neon Square Tile Meshes
+          const laneX = [-1.8, 0, 1.8];
+          const tileColors = [0xff2e93, 0x8b2cf5, 0x00e5ff];
+          const tileMeshes = tiles.map(function (t, idx) {
+            const noteGroup = new THREE.Group();
+            const baseColor = t.gold ? 0xffd166 : tileColors[t.lane];
+            const laneColor = tileColors[t.lane];
+            const tileTex = t.gold ? goldTileTexture : tileTextures[t.lane];
+
+            // Controlled soft outer glow halo beneath square tile
+            const auraMat = new THREE.MeshBasicMaterial({
+              map: glowTex,
+              color: baseColor,
+              transparent: true,
+              opacity: 0.45,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            });
+            const aura = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 2.15), auraMat);
+            aura.rotation.x = -Math.PI / 2;
+            aura.position.y = -0.1;
+            noteGroup.add(aura);
+
+            // Subtle, elegant neon light trail behind moving square tile
+            const trailMat = new THREE.MeshBasicMaterial({
+              map: trailTex,
+              color: baseColor,
+              transparent: true,
+              opacity: 0.36,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false,
+              side: THREE.DoubleSide
+            });
+            const trail = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 2.4), trailMat);
+            trail.rotation.x = -Math.PI / 2;
+            trail.position.set(0, -0.05, -1.65);
+            noteGroup.add(trail);
+
+            // Bright neon outer rim around the square perimeter
+            const rimMat = new THREE.MeshBasicMaterial({
+              color: t.gold ? 0xfff3c4 : laneColor,
+              transparent: true,
+              opacity: 0.9
+            });
+            const rim = new THREE.Mesh(tileRimGeo, rimMat);
+            rim.position.y = -0.03;
+            noteGroup.add(rim);
+
+            // Flat-topped, subtly beveled glossy 3D square tile body
+            const coreMat = new THREE.MeshStandardMaterial({
+              map: tileTex,
+              color: 0xffffff,
+              emissive: baseColor,
+              emissiveIntensity: t.gold ? 0.56 : 0.44,
+              roughness: 0.08,
+              metalness: 0.24
+            });
+            const core = new THREE.Mesh(tileCoreGeo, coreMat);
+            core.position.y = 0.01;
+            noteGroup.add(core);
+
+            // Crisp glowing neon outline on the top square face
+            const borderMat = new THREE.MeshBasicMaterial({
+              color: 0xffffff,
+              transparent: true,
+              opacity: 0.72
+            });
+            const topBorder = new THREE.Mesh(topBorderGeo, borderMat);
+            topBorder.position.y = 0.096;
+            noteGroup.add(topBorder);
+
+            // Subtle glossy reflection on the smooth flat top surface
+            const glossMat = new THREE.MeshBasicMaterial({
+              map: glowTex,
+              color: 0xffffff,
+              transparent: true,
+              opacity: 0.38,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            });
+            const gloss = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.32), glossMat);
+            gloss.rotation.x = -Math.PI / 2;
+            gloss.position.set(-0.04, 0.098, -0.22);
+            noteGroup.add(gloss);
+
+            // Clear action-type glyph (Left chevron, Right chevron, or Both dual-bars)
+            const glyphMat = new THREE.MeshBasicMaterial({
+              color: 0xffffff,
+              transparent: true,
+              opacity: 0.95
+            });
+            if (t.lane === 0 || t.lane === 2) {
+              const dir = t.lane === 0 ? -1 : 1;
+              const arrowShape = new THREE.Shape();
+              arrowShape.moveTo(dir * 0.17, 0);
+              arrowShape.lineTo(-dir * 0.11, 0.13);
+              arrowShape.lineTo(-dir * 0.05, 0);
+              arrowShape.lineTo(-dir * 0.11, -0.13);
+              arrowShape.closePath();
+              const arrowMesh = new THREE.Mesh(new THREE.ShapeGeometry(arrowShape), glyphMat);
+              arrowMesh.rotation.x = -Math.PI / 2;
+              arrowMesh.position.set(0, 0.1, 0.04);
+              noteGroup.add(arrowMesh);
+            } else {
+              const barGeo = new THREE.PlaneGeometry(0.11, 0.3);
+              const barL = new THREE.Mesh(barGeo, glyphMat);
+              barL.rotation.x = -Math.PI / 2;
+              barL.position.set(-0.14, 0.1, 0.04);
+              noteGroup.add(barL);
+              const barR = new THREE.Mesh(barGeo, glyphMat);
+              barR.rotation.x = -Math.PI / 2;
+              barR.position.set(0.14, 0.1, 0.04);
+              noteGroup.add(barR);
+            }
+
+            noteGroup.position.set(laneX[t.lane], -0.3, t.z);
+            noteGroup.userData = { trail: trail, aura: aura, coreMat: coreMat, rimMat: rimMat, baseEmissive: baseColor, tileIndex: idx };
+            scene.add(noteGroup);
+            return noteGroup;
+          });
+
+          // Direct-note touch/click detector for WebGL (Raycaster + screen-space proximity)
+          const raycaster = new THREE.Raycaster();
+          const pointerNdc = new THREE.Vector2();
+          const projVec = new THREE.Vector3();
+
+          activeTapDetector = function (clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const localX = clientX - rect.left;
+            const localY = clientY - rect.top;
+            pointerNdc.x = (localX / rect.width) * 2 - 1;
+            pointerNdc.y = -(localY / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(pointerNdc, camera);
+            const hits = raycaster.intersectObjects(tileMeshes, true);
+            if (hits.length > 0) {
+              let obj = hits[0].object;
+              while (obj && obj.userData.tileIndex === undefined) obj = obj.parent;
+              if (obj && obj.userData.tileIndex !== undefined && !tiles[obj.userData.tileIndex].hit) {
+                registerNoteHit(tiles[obj.userData.tileIndex]);
+                return;
+              }
+            }
+
+            let bestTile = null;
+            let bestScreenDist = 9999;
+            for (let i = 0; i < tileMeshes.length; i++) {
+              if (tiles[i].hit) continue;
+              projVec.copy(tileMeshes[i].position);
+              projVec.project(camera);
+              const sx = (projVec.x * 0.5 + 0.5) * rect.width;
+              const sy = (-projVec.y * 0.5 + 0.5) * rect.height;
+              const dx = Math.abs(localX - sx);
+              const dy = Math.abs(localY - sy);
+              if (dx <= 68 && dy <= 58) {
+                const d = Math.hypot(dx, dy);
+                if (d < bestScreenDist) {
+                  bestScreenDist = d;
+                  bestTile = tiles[i];
+                }
+              }
+            }
+
+            if (bestTile) {
+              registerNoteHit(bestTile);
+            } else {
+              registerMiss(null);
+            }
+          };
+
+          // Per-lane hit-zone neon flash pads
+          const hitFlashMeshes = laneX.map(function (lx, idx) {
+            const flashGroup = new THREE.Group();
+            const padMat = new THREE.MeshBasicMaterial({
+              map: glowTex,
+              color: tileColors[idx],
+              transparent: true,
+              opacity: 0,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            });
+            const pad = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.5), padMat);
+            pad.rotation.x = -Math.PI / 2;
+            flashGroup.add(pad);
+            flashGroup.position.set(lx, -0.46, 0.8);
+            flashGroup.userData = { padMat: padMat };
+            scene.add(flashGroup);
+            return flashGroup;
+          });
+
+          // Pool for Stage A/B/C Explosion Rings & Shockwaves at exact note positions
+          const explosionRingPool = [];
+          for (let e = 0; e < 6; e++) {
+            const exGroup = new THREE.Group();
+            const shockMat = new THREE.MeshBasicMaterial({
+              map: glowTex,
+              color: 0xffffff,
+              transparent: true,
+              opacity: 0,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            });
+            const shock = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), shockMat);
+            shock.rotation.x = -Math.PI / 2;
+            exGroup.add(shock);
+
+            const rings = [];
+            for (let r = 0; r < 3; r++) {
+              const rMat = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0,
+                blending: THREE.AdditiveBlending,
+                side: THREE.DoubleSide,
+                depthWrite: false
+              });
+              const rMesh = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.56, 32), rMat);
+              rMesh.rotation.x = -Math.PI / 2;
+              exGroup.add(rMesh);
+              rings.push({ mesh: rMesh, mat: rMat });
+            }
+            exGroup.visible = false;
+            scene.add(exGroup);
+            explosionRingPool.push({ group: exGroup, shock: shock, shockMat: shockMat, rings: rings });
+          }
+
+          // WebGL glowing particle pool (for radial bursts + fragments + subtle trail sparks)
+          const burstGeo = new THREE.SphereGeometry(1, 8, 8);
+          const activeBurstMeshes = [];
+          const webglTrailSparks = [];
+          for (let s = 0; s < 24; s++) {
+            const sm = new THREE.Mesh(
+              burstGeo,
+              new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0,
+                blending: THREE.AdditiveBlending
+              })
+            );
+            sm.visible = false;
+            scene.add(sm);
+            webglTrailSparks.push({ mesh: sm, life: 0, vx: 0, vy: 0, vz: 0 });
+          }
+
+          useWebGL = true;
+          let webglTick = 0;
+          let lastWebGLTime = performance.now();
+
+          function animateWebGL(now) {
+            requestAnimationFrame(animateWebGL);
+            if (typeof now !== 'number') now = performance.now();
+            const dt = Math.min(0.05, Math.max(0.001, (now - lastWebGLTime) / 1000));
+            lastWebGLTime = now;
+            const dtScale = dt * 60;
+            webglTick += 0.06 * dtScale;
+
+            if (!isPaused) {
+              for (let i = 0; i < tiles.length; i++) {
+                const t = tiles[i];
+                const mesh = tileMeshes[i];
+                const ud = mesh.userData;
+
+                if (t.hit) {
+                  // Stage A -> C: Brief impact compression & flash, then dissolve into particles
+                  t.impactTimer -= 0.095 * dtScale;
+                  if (t.impactTimer > 0.55) {
+                    const comp = 0.72 + (1.0 - t.impactTimer) * 0.25;
+                    mesh.scale.set(comp, 0.52, comp);
+                    ud.coreMat.emissive.setHex(0xffffff);
+                    ud.coreMat.emissiveIntensity = 1.4;
+                    ud.aura.material.opacity = 0.95;
+                  } else if (t.impactTimer > 0) {
+                    const dissolve = t.impactTimer / 0.55;
+                    mesh.scale.setScalar(Math.max(0.01, dissolve));
+                    ud.aura.material.opacity = dissolve * 0.6;
+                    ud.trail.material.opacity = dissolve * 0.25;
+                  } else {
+                    // Recycle cleanly to back of track
+                    t.hit = false;
+                    t.impactTimer = 0;
+                    t.z = -17 - Math.random() * 6;
+                    mesh.scale.setScalar(1.0);
+                    ud.coreMat.emissive.setHex(ud.baseEmissive);
+                    ud.coreMat.emissiveIntensity = t.gold ? 0.62 : 0.48;
+                  }
+                  continue;
+                }
+
+                // Continuous, smooth delta-time movement along 3D perspective
+                t.z += 0.11 * dtScale;
+                if (t.z > 3.2) {
+                  t.z = -17 - Math.random() * 5;
+                  registerMiss(t);
+                }
+
+                if (t.missFade > 0) t.missFade = Math.max(0, t.missFade - 0.04 * dtScale);
+
+                const hoverY = -0.3 + Math.sin(webglTick * 0.7 + i) * 0.025;
+                const inHitWindow = Math.abs(t.z - 0.8) < 2.5;
+                mesh.position.set(laneX[t.lane], hoverY, t.z);
+                mesh.scale.setScalar(1.0);
+
+                // Very gentle glow pulse while approaching
+                if (ud && ud.trail) {
+                  ud.trail.material.opacity = 0.34 + Math.sin(webglTick * 1.1 + i) * 0.08;
+                  ud.aura.material.opacity = (inHitWindow ? 0.64 : 0.44) + Math.sin(webglTick * 1.2 + i) * 0.08;
+                }
+
+                // Subtle traveling trail spark
+                if (Math.random() < 0.24) {
+                  const slot = webglTrailSparks.find(function (sp) { return sp.life <= 0; });
+                  if (slot) {
+                    slot.life = 1.0;
+                    slot.vx = (Math.random() - 0.5) * 0.012;
+                    slot.vy = 0.008 + Math.random() * 0.015;
+                    slot.vz = -0.035 - Math.random() * 0.025;
+                    slot.mesh.material.color.setHex(t.gold ? 0xffd166 : tileColors[t.lane]);
+                    slot.mesh.position.set(
+                      laneX[t.lane] + (Math.random() - 0.5) * 0.8,
+                      -0.28 + Math.random() * 0.08,
+                      t.z - 0.45
+                    );
+                    slot.mesh.scale.setScalar(0.04);
+                    slot.mesh.visible = true;
+                  }
+                }
+              }
+            }
+
+            // Update hit-zone lane flashes
+            for (let l = 0; l < 3; l++) {
+              if (hitFlashes[l] > 0) {
+                hitFlashes[l] = Math.max(0, hitFlashes[l] - 0.065 * dtScale);
+                hitFlashMeshes[l].userData.padMat.opacity = hitFlashes[l] * 0.65;
+              }
+            }
+
+            // Update Stage B & C Expanding Neon Energy Rings & Shockwaves at exact tapped note positions
+            for (let e = explosions.length - 1; e >= 0; e--) {
+              explosions[e].life -= (explosions[e].isPerfect ? 0.036 : 0.05) * dtScale;
+              if (explosions[e].life <= 0) explosions.splice(e, 1);
+            }
+            for (let pIdx = 0; pIdx < explosionRingPool.length; pIdx++) {
+              const poolItem = explosionRingPool[pIdx];
+              if (pIdx < explosions.length) {
+                const ex = explosions[pIdx];
+                const prog = 1.0 - ex.life;
+                poolItem.group.visible = true;
+                poolItem.group.position.set(laneX[ex.lane], -0.26, ex.z);
+                poolItem.shockMat.color.set(ex.color);
+                poolItem.shockMat.opacity = ex.life * (ex.isPerfect ? 0.85 : 0.45);
+                const shockScale = 0.75 + prog * (ex.isPerfect ? 2.1 : 1.35);
+                poolItem.shock.scale.setScalar(shockScale);
+
+                for (let r = 0; r < 3; r++) {
+                  const ringObj = poolItem.rings[r];
+                  if (r < ex.ringCount) {
+                    const rDelay = r * 0.14;
+                    const rProg = Math.max(0, prog - rDelay) / (1 - rDelay);
+                    const rAlpha = Math.max(0, 1 - rProg);
+                    ringObj.mesh.visible = rProg > 0 && rAlpha > 0.02;
+                    ringObj.mat.color.set(r === 0 ? '#FFFFFF' : (r === 1 ? ex.color : ex.accentColor));
+                    ringObj.mat.opacity = rAlpha * (ex.isPerfect ? 0.92 : 0.6);
+                    const rScale = 0.6 + rProg * (ex.isPerfect ? 2.6 : 1.65);
+                    ringObj.mesh.scale.setScalar(rScale);
+                  } else {
+                    ringObj.mesh.visible = false;
+                  }
+                }
+              } else {
+                poolItem.group.visible = false;
+              }
+            }
+
+            // Sync radial explosion particles into WebGL meshes at exact ex.z
+            while (activeBurstMeshes.length < particles.length) {
+              const pm = new THREE.Mesh(
+                burstGeo,
+                new THREE.MeshBasicMaterial({
+                  color: 0xffffff,
+                  transparent: true,
+                  opacity: 1,
+                  blending: THREE.AdditiveBlending
+                })
+              );
+              scene.add(pm);
+              activeBurstMeshes.push(pm);
+            }
+            for (let p = particles.length - 1; p >= 0; p--) {
+              const pt = particles[p];
+              pt.xOffset += pt.vx * dtScale;
+              pt.yOffset += pt.vy * dtScale;
+              pt.zOffset += pt.vz * dtScale;
+              pt.vy -= 0.0038 * dtScale;
+              pt.life -= pt.decay * dtScale;
+              if (pt.life <= 0) {
+                particles.splice(p, 1);
+              }
+            }
+            for (let m = 0; m < activeBurstMeshes.length; m++) {
+              const pm = activeBurstMeshes[m];
+              if (m < particles.length) {
+                const pt = particles[m];
+                pm.visible = true;
+                pm.position.set(laneX[pt.lane] + pt.xOffset, -0.28 + pt.yOffset, pt.zBase + pt.zOffset);
+                pm.scale.setScalar(pt.size * Math.max(0.15, pt.life));
+                pm.material.color.set(pt.color);
+                pm.material.opacity = pt.life;
+              } else {
+                pm.visible = false;
+              }
+            }
+
+            // Update traveling trail sparks
+            for (let s = 0; s < webglTrailSparks.length; s++) {
+              const sp = webglTrailSparks[s];
+              if (sp.life > 0) {
+                sp.mesh.position.x += sp.vx;
+                sp.mesh.position.y += sp.vy;
+                sp.mesh.position.z += sp.vz;
+                sp.life -= 0.045;
+                sp.mesh.material.opacity = Math.max(0, sp.life * 0.85);
+                if (sp.life <= 0) sp.mesh.visible = false;
+              }
+            }
+
+            if (leftHipTimer > 0) leftHipTimer--; else leftHipTarget = 0;
+            if (rightHipTimer > 0) rightHipTimer--; else rightHipTarget = 0;
+
+            leftHipCurrent += (leftHipTarget - leftHipCurrent) * 0.28;
+            rightHipCurrent += (rightHipTarget - rightHipCurrent) * 0.28;
+
+            leftHipGroup.position.x = -0.34 - leftHipCurrent * 0.28;
+            leftHipGroup.position.y = -0.22 + leftHipCurrent * 0.18;
+            leftHipGroup.rotation.z = leftHipCurrent * 0.35;
+
+            rightHipGroup.position.x = 0.34 + rightHipCurrent * 0.28;
+            rightHipGroup.position.y = -0.22 + rightHipCurrent * 0.18;
+            rightHipGroup.rotation.z = -rightHipCurrent * 0.35;
+
+            renderer.render(scene, camera);
+          }
+          animateWebGL();
+        }
+      } catch (err) {
+        useWebGL = false;
+      }
+
+      // 3D-Projected Canvas 2D Fallback (guarantees rich 3D visual even without GPU WebGL)
+      if (!useWebGL) {
+        const ctx = canvas.getContext('2d');
+        function resize2D() {
+          const container = document.getElementById('stage-container');
+          canvas.width = container.clientWidth || 390;
+          canvas.height = container.clientHeight || 844;
+        }
+        resize2D();
+        window.addEventListener('resize', resize2D);
+
+        function render2D() {
+          requestAnimationFrame(render2D);
+          const w = canvas.width;
+          const h = canvas.height;
+          const vpX = w * 0.5;
+          const vpY = h * 0.39;
+
+          // Deep cosmic gradient background
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+          bgGrad.addColorStop(0, '#0B0917');
+          bgGrad.addColorStop(0.45, '#191036');
+          bgGrad.addColorStop(1, '#090714');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Atmospheric neon glow behind upper panda & track horizon
+          const glow = ctx.createRadialGradient(vpX, h * 0.32, 10, vpX, h * 0.32, w * 0.65);
+          glow.addColorStop(0, 'rgba(255, 46, 147, 0.32)');
+          glow.addColorStop(0.5, 'rgba(139, 44, 245, 0.18)');
+          glow.addColorStop(1, 'rgba(11, 9, 23, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, w, h);
+
+          // 3-Lane Perspective Track (occupies middle and lower screen)
+          const bottomY = h * 0.92;
+          const trackTopHalf = w * 0.12;
+          const trackBotHalf = w * 0.45;
+
+          ctx.beginPath();
+          ctx.moveTo(vpX - trackTopHalf, vpY);
+          ctx.lineTo(vpX + trackTopHalf, vpY);
+          ctx.lineTo(vpX + trackBotHalf, bottomY);
+          ctx.lineTo(vpX - trackBotHalf, bottomY);
+          ctx.closePath();
+          const trackGrad = ctx.createLinearGradient(0, vpY, 0, bottomY);
+          trackGrad.addColorStop(0, 'rgba(24, 20, 43, 0.95)');
+          trackGrad.addColorStop(1, 'rgba(17, 14, 31, 0.98)');
+          ctx.fillStyle = trackGrad;
+          ctx.fill();
+
+          // Glowing lane rails
+          const railColors = ['#FF2E93', '#8B2CF5', '#8B2CF5', '#00E5FF'];
+          for (let r = 0; r < 4; r++) {
+            const frac = (r - 1.5) / 1.5;
+            ctx.beginPath();
+            ctx.moveTo(vpX + frac * trackTopHalf, vpY);
+            ctx.lineTo(vpX + frac * trackBotHalf, bottomY);
+            ctx.strokeStyle = railColors[r];
+            ctx.lineWidth = r === 0 || r === 3 ? 3 : 2;
+            ctx.stroke();
+          }
+
+          // Hit Zone Bar with subtle neon glow
+          const hitY = h * 0.72;
+          const hitT = (hitY - vpY) / (bottomY - vpY);
+          const hitHalf = trackTopHalf + (trackBotHalf - trackTopHalf) * hitT;
+          ctx.save();
+          ctx.shadowColor = '#FFD166';
+          ctx.shadowBlur = 14;
+          ctx.strokeStyle = '#FFD166';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(vpX - hitHalf, hitY);
+          ctx.lineTo(vpX + hitHalf, hitY);
+          ctx.stroke();
+          ctx.restore();
+
+          // Per-lane Hit-Zone Neon Flash & Expanding Shockwave Ring
+          const laneHex = ['#FF2E93', '#8B2CF5', '#00E5FF'];
+          const laneRgb = ['255,46,147', '139,44,245', '0,229,255'];
+          for (let l = 0; l < 3; l++) {
+            if (hitFlashes[l] > 0) {
+              hitFlashes[l] = Math.max(0, hitFlashes[l] - 0.065);
+              const f = hitFlashes[l];
+              const lx = vpX + (l - 1) * (hitHalf * 0.64);
+              const rad = hitHalf * 0.42 * (1 + (1 - f) * 0.55);
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              const flashGrad = ctx.createRadialGradient(lx, hitY, 2, lx, hitY, rad);
+              flashGrad.addColorStop(0, 'rgba(255,255,255,' + (f * 0.9) + ')');
+              flashGrad.addColorStop(0.35, 'rgba(' + laneRgb[l] + ',' + (f * 0.75) + ')');
+              flashGrad.addColorStop(1, 'rgba(' + laneRgb[l] + ',0)');
+              ctx.fillStyle = flashGrad;
+              ctx.beginPath();
+              ctx.ellipse(lx, hitY, rad, rad * 0.42, 0, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.strokeStyle = 'rgba(255,255,255,' + (f * 0.85) + ')';
+              ctx.lineWidth = 2.5 * f;
+              ctx.beginPath();
+              ctx.ellipse(lx, hitY, rad * 0.85, rad * 0.34, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          // Update & Draw Floating 3D Neon Energy Capsules (sorted far-to-near)
+          const nowPulse = Date.now() * 0.004;
+          const tilePalettes = [
+            { top: '#FF70B8', mid: '#FF2E93', deep: '#7A006B', border: '#FFD1EC', rgb: '255,46,147' },
+            { top: '#C48CFF', mid: '#8B2CF5', deep: '#3B0D73', border: '#EEDBFF', rgb: '139,44,245' },
+            { top: '#78FFF0', mid: '#00E5FF', deep: '#00738A', border: '#C7F9FF', rgb: '0,229,255' }
+          ];
+          const goldPalette = { top: '#FFF5C0', mid: '#FFD166', deep: '#8C6200', border: '#FFFFFF', rgb: '255,209,102' };
+
+          if (!isPaused) {
+            for (let i = 0; i < tiles.length; i++) {
+              const t = tiles[i];
+              if (t.hit) {
+                t.impactTimer -= 0.095;
+                if (t.impactTimer <= 0) {
+                  t.hit = false;
+                  t.impactTimer = 0;
+                  t.z = -34 - Math.random() * 8;
+                }
+                continue;
+              }
+              t.z += 0.11;
+              if (t.z > 3.2) {
+                t.z = -34 - Math.random() * 8;
+                registerMiss(t);
+              }
+              if (t.missFade > 0) t.missFade = Math.max(0, t.missFade - 0.04);
+            }
+          }
+          const sortedTiles = tiles.slice().sort(function (a, b) { return a.z - b.z; });
+          const noteBoxes2D = [];
+
+          for (let i = 0; i < sortedTiles.length; i++) {
+            const t = sortedTiles[i];
+            const progress = Math.max(0, Math.min(1.15, (t.z + 34) / 36.5));
+            const easeP = Math.pow(progress, 1.7);
+            const py = vpY + easeP * (bottomY - vpY);
+            const halfW = trackTopHalf + (trackBotHalf - trackTopHalf) * easeP;
+            const laneOffset = (t.lane - 1) * (halfW * 0.64);
+            const cx = vpX + laneOffset;
+            const inHitWindow = Math.abs(t.z - 0.8) < 2.5;
+
+            let scaleMult = 1.0;
+            let noteAlpha = 1.0;
+            let isImpactFlash = false;
+            if (t.hit) {
+              if (t.impactTimer > 0.55) {
+                scaleMult = 0.74 + (1.0 - t.impactTimer) * 0.22;
+                isImpactFlash = true;
+              } else {
+                const dissolve = Math.max(0, t.impactTimer / 0.55);
+                scaleMult = Math.max(0.05, dissolve);
+                noteAlpha = dissolve;
+              }
+            }
+
+            const tileW = halfW * 0.48 * scaleMult;
+            const tileH = tileW * 0.72; // Perspective-foreshortened square tile
+            const depthH = Math.max(4, tileW * 0.14);
+            const radius = Math.max(4, tileW * 0.18); // Moderately rounded corners, clearly square
+            const pal = t.gold ? goldPalette : tilePalettes[t.lane];
+
+            if (!t.hit) {
+              noteBoxes2D.push({ tile: t, cx: cx, py: py, w: tileW, h: tileH });
+            }
+
+            ctx.save();
+            ctx.globalAlpha = noteAlpha;
+
+            // 1. Subtle, elegant neon light trail behind moving square tile
+            const trailProg = Math.max(0, progress - 0.14);
+            const trailEase = Math.pow(trailProg, 1.7);
+            const trailY = vpY + trailEase * (bottomY - vpY);
+            const trailHalfW = trackTopHalf + (trackBotHalf - trackTopHalf) * trailEase;
+            const trailCx = vpX + (t.lane - 1) * (trailHalfW * 0.64);
+            const trailW = trailHalfW * 0.36;
+
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const trailGrad = ctx.createLinearGradient(cx, py, trailCx, trailY);
+            const trailAlpha = 0.34 + Math.sin(nowPulse + i) * 0.08;
+            trailGrad.addColorStop(0, 'rgba(' + pal.rgb + ',' + trailAlpha + ')');
+            trailGrad.addColorStop(0.55, 'rgba(' + pal.rgb + ',0.12)');
+            trailGrad.addColorStop(1, 'rgba(' + pal.rgb + ',0)');
+            ctx.fillStyle = trailGrad;
+            ctx.beginPath();
+            ctx.moveTo(cx - tileW * 0.42, py);
+            ctx.lineTo(cx + tileW * 0.42, py);
+            ctx.lineTo(trailCx + trailW * 0.32, trailY);
+            ctx.lineTo(trailCx - trailW * 0.32, trailY);
+            ctx.closePath();
+            ctx.fill();
+
+            // 2. Controlled outer glow halo with gentle pulse
+            const glowR = tileW * (inHitWindow ? 0.92 : 0.8);
+            const auraGrad = ctx.createRadialGradient(cx, py + depthH * 0.4, 2, cx, py + depthH * 0.4, glowR);
+            auraGrad.addColorStop(0, 'rgba(' + pal.rgb + ',' + (inHitWindow ? '0.65' : '0.45') + ')');
+            auraGrad.addColorStop(0.55, 'rgba(' + pal.rgb + ',0.15)');
+            auraGrad.addColorStop(1, 'rgba(' + pal.rgb + ',0)');
+            ctx.fillStyle = auraGrad;
+            ctx.beginPath();
+            ctx.ellipse(cx, py + depthH * 0.3, glowR, tileH * 0.9, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Subtle traveling trail spark
+            if (!t.hit && !isPaused && Math.random() < 0.18) {
+              trailSparks.push({
+                x: cx + (Math.random() - 0.5) * tileW * 0.65,
+                y: py - tileH * 0.3,
+                vx: (Math.random() - 0.5) * 0.55,
+                vy: -0.7 - Math.random() * 0.9,
+                r: 1.4 + progress * 2.0,
+                life: 1.0,
+                rgb: pal.rgb
+              });
+            }
+
+            // 3. 3D Square Tile Thickness & Bevel Skirt
+            ctx.save();
+            ctx.shadowColor = isImpactFlash ? '#FFFFFF' : pal.mid;
+            ctx.shadowBlur = (isImpactFlash ? 26 : (inHitWindow ? 18 : 12)) + progress * 10;
+            ctx.fillStyle = pal.deep;
+            ctx.beginPath();
+            ctx.roundRect(cx - tileW / 2, py - tileH / 2 + depthH, tileW, tileH, radius);
+            ctx.fill();
+            ctx.restore();
+
+            // 4. Flat Smooth Glossy Square Tile Top Surface
+            const topGrad = ctx.createLinearGradient(cx - tileW * 0.4, py - tileH / 2, cx + tileW * 0.4, py + tileH / 2);
+            topGrad.addColorStop(0, isImpactFlash ? '#FFFFFF' : pal.top);
+            topGrad.addColorStop(0.5, isImpactFlash ? '#FFFFFF' : pal.mid);
+            topGrad.addColorStop(1, pal.deep);
+            ctx.fillStyle = topGrad;
+            ctx.beginPath();
+            ctx.roundRect(cx - tileW / 2, py - tileH / 2, tileW, tileH, radius);
+            ctx.fill();
+
+            // 5. Subtle Glossy Specular Reflection on Flat Top
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(cx - tileW / 2 + 2.5, py - tileH / 2 + 2.5, tileW - 5, tileH * 0.38, Math.max(3, radius - 2));
+            const sheenGrad = ctx.createLinearGradient(0, py - tileH / 2, 0, py);
+            sheenGrad.addColorStop(0, 'rgba(255,255,255,0.48)');
+            sheenGrad.addColorStop(1, 'rgba(255,255,255,0.03)');
+            ctx.fillStyle = sheenGrad;
+            ctx.fill();
+            ctx.restore();
+
+            // 6. Bright Neon Square Outline
+            ctx.strokeStyle = t.gold ? laneHex[t.lane] : pal.border;
+            ctx.lineWidth = t.gold ? 2.4 : 2.0;
+            ctx.beginPath();
+            ctx.roundRect(cx - tileW / 2, py - tileH / 2, tileW, tileH, radius);
+            ctx.stroke();
+
+            // 7. Action-type glyph (Left chevron, Right chevron, or Both dual-bars)
+            ctx.fillStyle = 'rgba(255,255,255,0.94)';
+            const gw = Math.max(5, tileW * 0.12);
+            const gh = Math.max(4, tileH * 0.24);
+            if (t.lane === 0 || t.lane === 2) {
+              const dir = t.lane === 0 ? -1 : 1;
+              ctx.beginPath();
+              ctx.moveTo(cx + dir * gw, py);
+              ctx.lineTo(cx - dir * gw * 0.6, py - gh);
+              ctx.lineTo(cx - dir * gw * 0.2, py);
+              ctx.lineTo(cx - dir * gw * 0.6, py + gh);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.fillRect(cx - gw * 1.4, py - gh * 0.55, gw * 0.9, gh * 1.1);
+              ctx.fillRect(cx + gw * 0.5, py - gh * 0.55, gw * 0.9, gh * 1.1);
+            }
+            ctx.restore();
+          }
+
+          activeTapDetector = function (clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / (rect.width || 1);
+            const scaleY = canvas.height / (rect.height || 1);
+            const tx = (clientX - rect.left) * scaleX;
+            const ty = (clientY - rect.top) * scaleY;
+            let bestTile = null;
+            let bestDist = 9999;
+            for (let i = 0; i < noteBoxes2D.length; i++) {
+              const b = noteBoxes2D[i];
+              const padX = Math.max(32, b.w * 0.35);
+              const padY = Math.max(32, b.h * 0.85);
+              if (Math.abs(tx - b.cx) <= b.w / 2 + padX && Math.abs(ty - b.py) <= b.h / 2 + padY) {
+                const d = Math.hypot(tx - b.cx, ty - b.py);
+                if (d < bestDist) {
+                  bestDist = d;
+                  bestTile = b.tile;
+                }
+              }
+            }
+            if (bestTile) {
+              registerNoteHit(bestTile);
+            } else {
+              registerMiss(null);
+            }
+          };
+
+          // Update & Draw Stage B/C Expanding Neon Energy Rings, Shockwaves & Radial Particles at exact note positions
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          for (let e = explosions.length - 1; e >= 0; e--) {
+            const ex = explosions[e];
+            ex.life -= ex.isPerfect ? 0.036 : 0.05;
+            if (ex.life <= 0) {
+              explosions.splice(e, 1);
+              continue;
+            }
+            const exProg = Math.max(0, Math.min(1.15, (ex.z + 34) / 36.5));
+            const exEase = Math.pow(exProg, 1.7);
+            const exY = vpY + exEase * (bottomY - vpY);
+            const exHalfW = trackTopHalf + (trackBotHalf - trackTopHalf) * exEase;
+            const exX = vpX + (ex.lane - 1) * (exHalfW * 0.64);
+            const animP = 1.0 - ex.life;
+
+            // Transparent expanding shockwave
+            const shockR = exHalfW * (0.28 + animP * (ex.isPerfect ? 0.72 : 0.45));
+            const sGrad = ctx.createRadialGradient(exX, exY, 2, exX, exY, shockR);
+            sGrad.addColorStop(0, 'rgba(255,255,255,' + (ex.life * (ex.isPerfect ? 0.75 : 0.4)) + ')');
+            sGrad.addColorStop(0.4, ex.color);
+            sGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.globalAlpha = ex.life * 0.65;
+            ctx.fillStyle = sGrad;
+            ctx.beginPath();
+            ctx.ellipse(exX, exY, shockR, shockR * 0.45, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 2-3 Expanding neon energy rings
+            for (let r = 0; r < ex.ringCount; r++) {
+              const rDelay = r * 0.14;
+              const rProg = Math.max(0, animP - rDelay) / (1 - rDelay);
+              const rAlpha = Math.max(0, 1 - rProg);
+              if (rProg > 0 && rAlpha > 0.02) {
+                const rx = exHalfW * (0.22 + rProg * (ex.isPerfect ? 0.75 : 0.48));
+                ctx.globalAlpha = rAlpha * (ex.isPerfect ? 0.92 : 0.6);
+                ctx.strokeStyle = r === 0 ? '#FFFFFF' : (r === 1 ? ex.color : ex.accentColor);
+                ctx.lineWidth = Math.max(1.2, (3.2 - r * 0.7) * rAlpha);
+                ctx.beginPath();
+                ctx.ellipse(exX, exY, rx, rx * 0.42, 0, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+            }
+          }
+
+          ctx.globalAlpha = 1;
+          for (let s = trailSparks.length - 1; s >= 0; s--) {
+            const sp = trailSparks[s];
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.life -= 0.05;
+            if (sp.life <= 0) {
+              trailSparks.splice(s, 1);
+            } else {
+              ctx.fillStyle = 'rgba(' + sp.rgb + ',' + (sp.life * 0.85) + ')';
+              ctx.beginPath();
+              ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          for (let p = particles.length - 1; p >= 0; p--) {
+            const pt = particles[p];
+            pt.xOffset += pt.vx;
+            pt.yOffset += pt.vy;
+            pt.zOffset += pt.vz;
+            pt.vy -= 0.0038;
+            pt.life -= pt.decay;
+            if (pt.life <= 0) {
+              particles.splice(p, 1);
+            } else {
+              const pProg = Math.max(0, Math.min(1.15, (pt.zBase + 34) / 36.5));
+              const pEase = Math.pow(pProg, 1.7);
+              const pYBase = vpY + pEase * (bottomY - vpY);
+              const pHalfW = trackTopHalf + (trackBotHalf - trackTopHalf) * pEase;
+              const px2 = vpX + (pt.lane - 1) * (pHalfW * 0.64) + pt.xOffset * 76;
+              const py2 = pYBase - pt.yOffset * 78 + pt.zOffset * 28;
+              ctx.fillStyle = pt.color;
+              ctx.globalAlpha = pt.life;
+              if (pt.isFragment) {
+                const sz = (3.5 + pt.size * 34) * pt.life;
+                ctx.beginPath();
+                ctx.moveTo(px2, py2 - sz);
+                ctx.lineTo(px2 + sz * 0.8, py2);
+                ctx.lineTo(px2, py2 + sz);
+                ctx.lineTo(px2 - sz * 0.8, py2);
+                ctx.closePath();
+                ctx.fill();
+              } else {
+                ctx.beginPath();
+                ctx.arc(px2, py2, 2.2 + pt.size * 36 * pt.life, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+          ctx.restore();
+
+          // Hip Animation State (ONLY reacts to player inputs)
+          if (leftHipTimer > 0) leftHipTimer--; else leftHipTarget = 0;
+          if (rightHipTimer > 0) rightHipTimer--; else rightHipTarget = 0;
+          leftHipCurrent += (leftHipTarget - leftHipCurrent) * 0.28;
+          rightHipCurrent += (rightHipTarget - rightHipCurrent) * 0.28;
+
+          // 3D-Shaded Panda Character Viewed from Behind (smaller, in upper playable area, clearly above track)
+          const px = vpX;
+          const py = h * 0.305;
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.scale(0.56, 0.56);
+
+          // Left Hip & Full Leg (Independently animated)
+          ctx.save();
+          ctx.translate(-22 - leftHipCurrent * 16, 18 - leftHipCurrent * 10);
+          ctx.fillStyle = '#18142B';
+          ctx.beginPath();
+          ctx.roundRect(-13, 10, 26, 36, 12);
+          ctx.fill();
+          ctx.fillStyle = '#F7F5FF';
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = leftHipCurrent > 0.1 ? '#FF2E93' : '#C2B9E0';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+
+          // Right Hip & Full Leg (Independently animated)
+          ctx.save();
+          ctx.translate(22 + rightHipCurrent * 16, 18 - rightHipCurrent * 10);
+          ctx.fillStyle = '#18142B';
+          ctx.beginPath();
+          ctx.roundRect(-13, 10, 26, 36, 12);
+          ctx.fill();
+          ctx.fillStyle = '#F7F5FF';
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = rightHipCurrent > 0.1 ? '#00E5FF' : '#C2B9E0';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+
+          // Black Hoodie Torso
+          const hoodieGrad = ctx.createRadialGradient(-8, -14, 6, 0, 0, 44);
+          hoodieGrad.addColorStop(0, '#383163');
+          hoodieGrad.addColorStop(1, '#151226');
+          ctx.fillStyle = hoodieGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, -4, 38, 36, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cute Fluffy White Tail
+          ctx.fillStyle = '#F7F5FF';
+          ctx.beginPath();
+          ctx.arc(0, 22, 11, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Large Round Panda Head (back view)
+          const headGrad = ctx.createRadialGradient(-10, -68, 8, 0, -56, 46);
+          headGrad.addColorStop(0, '#FFFFFF');
+          headGrad.addColorStop(1, '#CFC8E8');
+          ctx.fillStyle = headGrad;
+          ctx.beginPath();
+          ctx.arc(0, -56, 42, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Ears
+          ctx.fillStyle = '#18142B';
+          ctx.beginPath();
+          ctx.arc(-32, -88, 14, 0, Math.PI * 2);
+          ctx.arc(32, -88, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Glowing Neon Headphones
+          ctx.strokeStyle = '#18142B';
+          ctx.lineWidth = 9;
+          ctx.beginPath();
+          ctx.arc(0, -58, 45, Math.PI * 1.05, Math.PI * 1.95);
+          ctx.stroke();
+
+          ctx.fillStyle = '#FF2E93';
+          ctx.beginPath();
+          ctx.roundRect(-52, -70, 12, 28, 6);
+          ctx.fill();
+
+          ctx.fillStyle = '#00E5FF';
+          ctx.beginPath();
+          ctx.roundRect(40, -70, 12, 28, 6);
+          ctx.fill();
+
+          ctx.restore();
+        }
+        render2D();
+      }
+    })();
+  </script>
+
+
+</body></html>
